@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미사고등학교 국어 독서 수행평가 가이드</title>
+    <style>
+        :root {
+            --primary-color: #3b5998;
+            --secondary-color: #4a6fa5;
+            --accent-color: #e8f0fe;
+            --text-color: #333333;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --border-color: #cfd8dc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        .school-tag {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        .intro-box {
+            background-color: var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .intro-box p {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .step {
+            margin-bottom: 40px;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .step-desc {
+            margin-bottom: 15px;
+            color: #555;
+            padding-left: 38px;
+        }
+
+        .input-list {
+            list-style: none;
+            padding-left: 38px;
+            margin-bottom: 15px;
+        }
+
+        .input-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-list span {
+            font-weight: bold;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .input-list input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-list input[type="text"]:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: #fdfdfd;
+        }
+
+        .prompt-box {
+            background-color: #2d3748;
+            color: #f7fafc;
+            padding: 25px;
+            border-radius: 8px;
+            margin-left: 38px;
+            position: relative;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a5568;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        .prompt-content {
+            white-space: pre-line;
+            line-height: 1.8;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+        }
+
+        .highlight {
+            color: #f6ad55;
+            font-weight: bold;
+        }
+
+        .tip-box {
+            background-color: #fff9db;
+            border: 1px solid #ffe066;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-left: 38px;
+            font-size: 0.9rem;
+            color: #664d03;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="school-tag">미사고등학교 3학년</span>
+        <h1>국어 독서 수행평가 AI 활용 가이드</h1>
+        <p class="subtitle">NotebookLM 슬라이드 제작을 위한 스마트 프롬프트 생성기</p>
+    </header>
+
+    <div class="intro-box">
+        <p>💡 본 가이드는 학생들이 수능특강 독서 지문을 바탕으로 생성형 AI를 활용하여 구글 NotebookLM에서 완벽한 발표 슬라이드(PPT)를 추출할 수 있도록 돕는 징검다리 프롬프트 워크시트입니다.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step">
+        <div class="step-title">
+            <span class="step-number">1</span>
+            <h2>내가 원하는 핵심 내용 정리하기</h2>
+        </div>
+        <p class="step-desc">이번 수행평가 발표 자료(PPT)에 꼭 포함하고 싶은 나만의 생각이나 핵심 요점을 아래에 정리해 보세요.</p>
+        <ul class="input-list">
+            <li><span>지문명</span> <input type="text" placeholder="예시: 2027학년도 수능특강 독서 교과서 과학·기술 03번 지문"></li>
+            <li><span>내용 1</span> <input type="text" placeholder="첫 번째로 강조하고 싶은 내용이나 나의 문제의식을 적어보세요."></li>
+            <li><span>내용 2</span> <input type="text" placeholder="두 번째로 담고 싶은 핵심 분석이나 개념을 적어보세요."></li>
+            <li><span>내용 3</span> <input type="text" placeholder="세 번째로 발표의 결론이나 느낀 점, 적용 사례 등을 적어보세요."></li>
+        </ul>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+        <div class="step-title">
+            <span class="step-number">2</span>
+            <h2>AI(챗GPT, 제미나이 등)에게 보낼 마스터 프롬프트</h2>
+        </div>
+        <p class="step-desc">아래의 상자 안의 내용을 복사한 뒤, <span style="color:red; font-weight:bold;">[ 대괄호 ]</span> 안의 내용을 위 1단계에서 작성한 내용으로 교체하여 챗GPT나 제미나이(Gemini)에 입력하세요.</p>
+        
+        <div class="prompt-box">
+            <div class="prompt-header">
+                <span>📋 복사하여 AI 메인 창에 붙여넣으세요</span>
+            </div>
+            <div class="prompt-content">
+                당신은 미사고등학교 3학년 독서지도 선생님이야. 
+                저는 국어 독서 수행평가를 준비하고 있는 학생입니다. 이번 수행평가는 <span class="highlight">'2027학년도 수능특강 독서 교과서 [지문명 입력]' 지문</span>을 바탕으로 발표용 PPT 자료를 만드는 것입니다.
+
+                제가 PPT 슬라이드에 꼭 담고 싶은 나만의 핵심 생각과 방향성은 다음과 같습니다.
+                1. <span class="highlight">[내가 원하는 내용 1 입력]</span>
+                2. <span class="highlight">[내가 원하는 내용 2 입력]</span>
+                3. <span class="highlight">[내가 원하는 내용 3 입력]</span>
+
+                선생님, 제가 이 내용들을 바탕으로 구글 NotebookLM의 '슬라이드(또는 프레젠테이션/안내서) 생성' 기능에 바로 입력할 수 있는 최적의 프롬프트를 생성해 줘. NotebookLM이 업로드된 수능특강 지문 지식과 내 생각을 긴밀하게 융합해서, 각 슬라이드의 제목, 핵심 글머리 기호(Bullet points), 그리고 발표 대본(Script)까지 유기적이고 완벽하게 구성해 낼 수 있도록 매우 구체적이고 정교한 지시문(Prompt) 형태로 답변해 주면 돼.
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+        <div class="step-title">
+            <span class="step-number">3</span>
+            <h2>NotebookLM에 최종 적용하여 슬라이드 뽑아내기</h2>
+        </div>
+        <p class="step-desc">마지막 단계입니다. AI가 추천해 준 정교한 프롬프트를 복사하여 나만의 NotebookLM에 적용합니다.</p>
+        <div class="tip-box">
+            <strong>🚀 실전 진행 순서:</strong>
+            <ol style="padding-left: 20px; margin-top: 8px;">
+                <li style="margin-bottom: 5px;">수능특강 해당 지문 파일(PDF나 텍스트)을 구글 NotebookLM 소스에 먼저 업로드합니다.</li>
+                <li style="margin-bottom: 5px;">2단계에서 챗GPT나 제미나이가 최종 답변으로 출력해 준 <strong>"NotebookLM 전용 맞춤형 프롬프트"</strong> 문장만 그대로 복사합니다.</li>
+                <li>NotebookLM 대화창에 붙여넣고 실행하면, 지문 분석과 내 아이디어가 결합한 멋진 슬라이드 기획안이 탄생합니다!</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 미사고등학교 3학년 국어 독서 수행평가 지원 페이지</p>
+    </footer>
+</div>
+
+</body>
+</html>
